@@ -1,0 +1,84 @@
+Metadata-Version: 2.4
+Name: webmonitor
+Version: 1.0.0
+Summary: AI-powered CLI tool for monitoring websites and collecting valuable data
+Home-page: https://github.com/webmonitor/webmonitor
+Author: WebMonitor Team
+Author-email: team@webmonitor.dev
+Classifier: Development Status :: 4 - Beta
+Classifier: Intended Audience :: Developers
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: click>=8.0.0
+Requires-Dist: rich>=13.0.0
+Requires-Dist: inquirer>=3.0.0
+Requires-Dist: browser-use>=0.1.0
+Requires-Dist: playwright>=1.40.0
+Requires-Dist: requests>=2.31.0
+Requires-Dist: ollama>=0.1.2
+Requires-Dist: pyyaml>=6.0.0
+Requires-Dist: pandas>=2.0.0
+Requires-Dist: apscheduler>=3.10.0
+Requires-Dist: psutil>=5.9.0
+Requires-Dist: aiofiles>=23.0.0
+Dynamic: author
+Dynamic: author-email
+Dynamic: classifier
+Dynamic: description
+Dynamic: description-content-type
+Dynamic: home-page
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
+
+# WebMonitor
+
+🤖 AI-powered CLI tool for monitoring websites and collecting valuable data using local LLM classification.
+
+## Features
+
+- 🌐 Multi-site monitoring (Facebook, YouTube, Reddit, etc.)
+- 🧠 AI-powered content classification with local LLM (Ollama)
+- 🔄 Background daemon for continuous monitoring
+- 📊 Multiple output formats (JSON, CSV, Markdown)
+- 🎯 Natural language interest description
+- 🖼️ Screenshot capture for visual reference
+- ⚙️ YAML-based configuration
+
+## Quick Start
+
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Setup initial configuration
+webmonitor init
+
+# Start monitoring
+webmonitor start --daemon
+
+# View findings
+webmonitor report --last 24h
+```
+
+## Requirements
+
+- Python 3.9+
+- Ollama (with llama3 model)
+- Playwright browsers
+
+## Development
+
+```bash
+# Setup development environment
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
