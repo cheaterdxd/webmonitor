@@ -15,6 +15,7 @@ from .scraper import WebScraper
 from .classifier import ContentClassifier
 from .storage import DataStorage
 from .reporter import ReportGenerator
+from .daemon import WebMonitorDaemon
 
 console = Console()
 
@@ -183,12 +184,15 @@ def start(ctx, daemon, foreground):
     """Start WebMonitor daemon"""
     if daemon:
         console.print("[yellow]Starting WebMonitor daemon...[/yellow]")
-        # TODO: Implement daemon start
-        console.print("[green]✅ Daemon started[/green]")
+        # Start as background daemon
+        config = ctx.obj['config']
+        daemon_obj = WebMonitorDaemon(config)
+        daemon_obj.start()
     elif foreground:
         console.print("[yellow]Starting WebMonitor in foreground...[/yellow]")
-        # TODO: Implement foreground mode
-        console.print("[green]✅ WebMonitor running[/green]")
+        config = ctx.obj['config']
+        daemon_obj = WebMonitorDaemon(config)
+        daemon_obj.run_single_scan()
     else:
         console.print("[red]Please specify either --daemon or --foreground[/red]")
 
@@ -235,15 +239,16 @@ def status(ctx):
 def scan(ctx, site, immediate):
     """Perform manual scan"""
     config = ctx.obj['config']
+    daemon_obj = WebMonitorDaemon(config)
     
     if site:
         console.print(f"[yellow]Scanning {site}...[/yellow]")
-        # TODO: Implement site-specific scan
+        daemon_obj.run_single_scan(site)
     else:
         console.print("[yellow]Scanning all configured sites...[/yellow]")
-        # TODO: Implement full scan
+        daemon_obj.run_single_scan()
     
-    console.print("[green]✅ Scan completed[/green]")
+    console.print("[green]Scan completed[/green]")
 
 @cli.command()
 @click.option('--last', help='Time period (e.g., 24h, 7d)')
